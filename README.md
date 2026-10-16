@@ -4,13 +4,13 @@ Org-standard Terraform wrapper for **Azure Elastic SAN**.
 
 ⚠️ **No AVM module exists for this resource** as of this writing. This wraps the native `azurerm_elastic_san` / `azurerm_elastic_san_volume_group` resources directly, following the same conventions as the rest of this org's module set. Swap it for an AVM module if/when Microsoft publishes one.
 
-Deploys into an existing resource group -- this module does not create the resource group itself. Compose with [terraform-azure-naming](https://github.com/<org>/terraform-azure-naming) and [terraform-azure-tags](https://github.com/<org>/terraform-azure-tags).
+Deploys into an existing resource group -- this module does not create the resource group itself. Compose with [terraform-azure-naming](https://github.com/engryinker/terraform-azure-naming) and [terraform-azure-tags](https://github.com/engryinker/terraform-azure-tags).
 
 ## Usage
 
 ```hcl
 module "elasticsan" {
-  source = "git::https://github.com/<org>/terraform-azure-storage-elasticsan.git?ref=v1.0.0"
+  source = "git::https://github.com/engryinker/terraform-azure-storage-elasticsan.git?ref=v1.0.0"
 
   resource_group_name = azurerm_resource_group.this.name
   location             = azurerm_resource_group.this.location
