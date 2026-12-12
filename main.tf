@@ -1,7 +1,7 @@
 resource "azurerm_elastic_san" "this" {
   for_each = var.elastic_sans
 
-  name                          = each.value.name
+  name                          = local.elastic_sans_names[each.key]
   resource_group_name           = var.resource_group_name
   location                      = var.location
   base_size_in_tib              = each.value.base_size_in_tib
@@ -13,13 +13,13 @@ resource "azurerm_elastic_san" "this" {
     name = each.value.sku_name
   }
 
-  tags = coalesce(each.value.tags, var.tags)
+  tags = local.elastic_sans_tags[each.key]
 }
 
 resource "azurerm_elastic_san_volume_group" "this" {
   for_each = var.volume_groups
 
-  name           = each.value.name
+  name           = local.volume_groups_names[each.key]
   elastic_san_id = azurerm_elastic_san.this[each.value.elastic_san_key].id
   protocol_type  = each.value.protocol_type
   encryption     = each.value.encryption
